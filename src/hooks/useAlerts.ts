@@ -60,10 +60,10 @@ export function useBroadcastAlert() {
         const generatedIncId = generateIncidentId()
         const incidentPayload = {
           incident_id: generatedIncId,
-          source_subsystem: 'Barangay 178 Admin ECS',
+          source_subsystem: 'North Caloocan Admin ECS',
           incident_type: (form.emergency_type || 'OTHER') as IncidentType,
-          priority: (form.priority === 'EMERGENCY' ? 'CRITICAL' : form.priority === 'WARNING' ? 'HIGH' : 'MEDIUM') as IncidentPriority,
-          location: form.location?.trim() || 'Barangay 178, Camarin, Caloocan City',
+          priority: (form.priority === 'EMERGENCY' ? 'CRITICAL' : form.priority === 'WARNING' ? 'HIGH' : 'LOW') as IncidentPriority,
+          location: form.location?.trim() || 'North Caloocan City',
           description: form.description,
           reported_by: 'Admin ECS',
           date_reported: new Date().toISOString(),

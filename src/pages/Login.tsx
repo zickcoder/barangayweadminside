@@ -232,12 +232,12 @@ export default function Login() {
               href="https://www.facebook.com/profile.php?id=100076316373340"
               target="_blank"
               rel="noopener noreferrer"
-              title="Visit Barangay 178 Official Facebook Page"
+              title="Visit North Caloocan Official Portal"
               className="inline-block cursor-pointer transition-transform duration-300 hover:scale-110 mx-auto"
             >
               <img
                 src="/logo.png"
-                alt="Barangay 178 Logo"
+                alt="North Caloocan Logo"
                 className="w-48 h-48 sm:w-56 sm:h-56 lg:w-[250px] lg:h-[250px] object-contain animate-throb"
               />
             </a>
@@ -245,13 +245,13 @@ export default function Login() {
             {/* System Badge */}
             <div className="mt-6 space-y-1">
               <h1 className="text-2xl md:text-3xl font-extrabold text-foreground tracking-tight font-display">
-                BARANGAY 178
+                NORTH CALOOCAN
               </h1>
               <p className="text-xs md:text-sm font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-widest">
                 Emergency Communication System
               </p>
               <p className="text-xs text-muted-foreground pt-1">
-                Camarin, Caloocan City
+                Caloocan City
               </p>
             </div>
           </div>
@@ -328,7 +328,7 @@ export default function Login() {
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="admin@barangay178.gov.ph"
+                    placeholder="admin@northcaloocan.gov.ph"
                     disabled={isLockedOut || loading}
                     required
                     className="w-full h-11 pl-10 pr-4 rounded-xl border border-input bg-background/50 text-foreground text-sm font-medium focus:outline-none focus:ring-2 focus:ring-primary/50 focus:border-primary hover:border-primary/60 hover:shadow-md hover:shadow-primary/10 transition-all duration-300 disabled:opacity-50"
@@ -454,7 +454,7 @@ export default function Login() {
           {/* Footer Branding */}
           <div className="mt-8 pt-4 border-t border-border text-center">
             <p className="text-[11px] text-muted-foreground">
-              Barangay 178 Emergency Communication System &copy; 2026
+              North Caloocan Emergency Communication System &copy; 2026
             </p>
           </div>
 

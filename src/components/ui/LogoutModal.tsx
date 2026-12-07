@@ -39,7 +39,7 @@ export function LogoutModal({ open, onClose, onConfirm }: LogoutModalProps) {
             Confirm Logout
           </h3>
           <p className="text-xs text-muted-foreground leading-relaxed px-2">
-            Are you sure you want to end your session and log out of the <strong>Barangay 178 Admin Portal</strong>?
+            Are you sure you want to end your session and log out of the <strong>North Caloocan Admin Portal</strong>?
           </p>
         </div>
 

@@ -35,7 +35,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   
   // Dynamic Admin Email (editable in Settings, stored in localStorage/session)
   const [adminEmail, setAdminEmail] = useState<string>(() => {
-    return localStorage.getItem('barangay_admin_email') || 'admin@barangay178.gov.ph'
+    return localStorage.getItem('barangay_admin_email') || 'admin@northcaloocan.gov.ph'
   })
 
   const [failedAttempts, setFailedAttempts] = useState<number>(() => {
@@ -284,7 +284,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       const cleanEmail = inputEmail.trim().toLowerCase()
       const cleanPassword = inputPassword.trim()
       const allowedEmails = [
-        'admin@barangay178.gov.ph',
+        'admin@northcaloocan.gov.ph',
         'thacoj@gmail.com',
         adminEmail.toLowerCase(),
       ]

@@ -126,6 +126,7 @@
     --priority-medium: 38 92% 50%;
     --priority-high: 24 100% 62%;
     --priority-critical: 6 63% 46%;
+    --priority-info: 217 91% 60%;
   }
 
   .dark {
@@ -164,6 +165,7 @@
     --priority-medium: 38 80% 55%;
     --priority-high: 24 100% 67%;
     --priority-critical: 9 76% 57%;
+    --priority-info: 217 91% 65%;
   }
 
   * {
@@ -253,6 +255,13 @@
     background: hsl(var(--priority-critical) / 0.12);
     color: hsl(var(--priority-critical));
     border: 1px solid hsl(var(--priority-critical) / 0.4);
+  }
+
+  .badge-info {
+    @apply text-xs font-semibold px-2.5 py-0.5 rounded-full;
+    background: hsl(var(--priority-info) / 0.12);
+    color: hsl(var(--priority-info));
+    border: 1px solid hsl(var(--priority-info) / 0.3);
   }
 
   /* Status Badges */

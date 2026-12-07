@@ -4,6 +4,7 @@ import {
   Radio,
   Megaphone,
   FileText,
+  Brain,
   Phone,
   Settings,
   LogOut,
@@ -24,6 +25,7 @@ const navItems = [
   { path: '/incoming', label: 'Incoming Communications', icon: Radio },
   { path: '/broadcast', label: 'Broadcast Alerts', icon: Megaphone },
   { path: '/logs', label: 'Communication Logs', icon: FileText },
+  { path: '/ai-analytics', label: 'AI Analytics', icon: Brain },
   { path: '/hotlines', label: 'Emergency Hotlines', icon: Phone },
   { path: '/settings', label: 'Settings', icon: Settings },
 ]
@@ -57,15 +59,15 @@ export function Sidebar() {
       >
         {/* Logo / Brand */}
         <div className={cn(
-          'flex items-center gap-3 px-4 py-5 border-b border-border',
-          collapsed && 'justify-center px-2'
+          'flex items-center gap-3 px-3 py-4 border-b border-border',
+          collapsed && 'justify-center px-1'
         )}>
-          <div className="flex-shrink-0 w-9 h-9 rounded-xl overflow-hidden shadow-sm bg-primary/10 flex items-center justify-center">
-            <img src="/logo.png" alt="Barangay 178" className="w-full h-full object-cover" />
+          <div className="flex-shrink-0 w-[54px] h-[54px] rounded-xl overflow-hidden shadow-sm bg-primary/10 flex items-center justify-center p-0.5">
+            <img src="/logo.png" alt="North Caloocan" className="w-full h-full object-contain" />
           </div>
           {!collapsed && (
             <div className="min-w-0">
-              <p className="text-xs font-bold text-foreground font-display leading-tight">Barangay 178</p>
+              <p className="text-sm font-bold text-foreground font-display leading-tight truncate">North Caloocan</p>
               <p className="text-[10px] text-muted-foreground leading-tight">ECS Admin Portal</p>
             </div>
           )}
@@ -187,11 +189,11 @@ export function MobileSidebar({ open, onClose }: { open: boolean; onClose: () =>
           {/* Header */}
           <div className="flex items-center justify-between px-4 py-4 border-b border-border">
             <div className="flex items-center gap-3">
-              <div className="w-9 h-9 rounded-xl overflow-hidden shadow-sm bg-primary/10 flex items-center justify-center">
-                <img src="/logo.png" alt="Barangay 178" className="w-full h-full object-cover" />
+              <div className="w-[54px] h-[54px] rounded-xl overflow-hidden shadow-sm bg-primary/10 flex items-center justify-center p-0.5">
+                <img src="/logo.png" alt="North Caloocan" className="w-full h-full object-contain" />
               </div>
               <div>
-                <p className="text-sm font-bold text-foreground font-display leading-tight">Barangay 178</p>
+                <p className="text-sm font-bold text-foreground font-display leading-tight">North Caloocan</p>
                 <p className="text-[10px] text-muted-foreground leading-tight">ECS Admin Portal</p>
               </div>
             </div>
@@ -247,7 +249,7 @@ export function MobileSidebar({ open, onClose }: { open: boolean; onClose: () =>
               </div>
               <div>
                 <p className="text-xs font-semibold text-foreground">Administrator</p>
-                <p className="text-[10px] text-muted-foreground">Barangay 178, Camarin</p>
+                <p className="text-[10px] text-muted-foreground">North Caloocan</p>
               </div>
             </div>
 

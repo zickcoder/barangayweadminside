@@ -725,10 +725,10 @@ export default function Settings() {
           <CardContent>
             <div className="space-y-3">
               {[
-                { label: 'Application', value: 'Barangay 178 Emergency Communication System' },
+                { label: 'Application', value: 'North Caloocan Emergency Communication System' },
                 { label: 'Portal', value: 'Administrator Portal' },
                 { label: 'Version', value: '1.0.0' },
-                { label: 'Location', value: 'Barangay 178, Camarin, Caloocan City' },
+                { label: 'Location', value: 'North Caloocan City' },
               ].map(({ label, value }) => (
                 <div key={label} className="flex items-start justify-between gap-4 py-2 border-b border-border last:border-0">
                   <span className="text-xs font-semibold text-muted-foreground">{label}</span>

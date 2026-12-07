@@ -42,7 +42,7 @@ export function PrintReportModal({
   resolvedCount,
   incidentTypeFilter,
   timeFilter,
-  adminEmail = 'admin@barangay178.gov.ph',
+  adminEmail = 'admin@northcaloocan.gov.ph',
 }: PrintReportModalProps) {
   if (!open) return null
 
@@ -111,7 +111,7 @@ export function PrintReportModal({
               <div className="flex items-center justify-center gap-4 mb-2">
                 <img
                   src="/logo.png"
-                  alt="Barangay 178 Logo"
+                  alt="North Caloocan Logo"
                   className="w-16 h-16 object-contain drop-shadow-xs"
                 />
                 <div className="text-center">
@@ -119,7 +119,7 @@ export function PrintReportModal({
                     Republic of the Philippines &bull; City of Caloocan
                   </p>
                   <h1 className="text-xl sm:text-2xl font-black font-display text-foreground tracking-tight">
-                    BARANGAY 178
+                    NORTH CALOOCAN
                   </h1>
                   <p className="text-xs font-bold text-primary uppercase tracking-wider">
                     Emergency Operations &amp; Disaster Risk Reduction Center
@@ -139,7 +139,7 @@ export function PrintReportModal({
               </div>
               <div>
                 <p className="text-[10px] text-muted-foreground font-semibold uppercase">Reporting System</p>
-                <p className="font-bold text-foreground mt-0.5">Barangay 178 ECS</p>
+                <p className="font-bold text-foreground mt-0.5">North Caloocan ECS</p>
               </div>
               <div>
                 <p className="text-[10px] text-muted-foreground font-semibold uppercase">Time Filter</p>
@@ -195,7 +195,7 @@ export function PrintReportModal({
                 </span>
               </div>
               <p className="text-xs text-muted-foreground">
-                Statistical distribution of all official broadcasts dispatched to Barangay 178 residents during the active month.
+                Statistical distribution of all official broadcasts dispatched to North Caloocan residents during the active month.
               </p>
 
               <div className="overflow-hidden border border-border rounded-xl">
@@ -340,7 +340,7 @@ export function PrintReportModal({
                 </p>
                 <div className="border-t border-foreground/40 pt-1.5">
                   <p className="font-bold text-foreground">{adminEmail}</p>
-                  <p className="text-[11px] text-muted-foreground">Barangay 178 System Administrator</p>
+                  <p className="text-[11px] text-muted-foreground">North Caloocan System Administrator</p>
                 </div>
               </div>
 
@@ -350,7 +350,7 @@ export function PrintReportModal({
                 </p>
                 <div className="border-t border-foreground/40 pt-1.5">
                   <p className="font-bold text-foreground">HON. PUNONG BARANGAY / BDRRMC CHAIRMAN</p>
-                  <p className="text-[11px] text-muted-foreground">Barangay 178, Caloocan City</p>
+                  <p className="text-[11px] text-muted-foreground">North Caloocan City</p>
                 </div>
               </div>
             </div>
@@ -358,7 +358,7 @@ export function PrintReportModal({
             {/* ── Report Footer Notice ── */}
             <div className="pt-2 text-center border-t border-border/40">
               <p className="text-[10px] text-muted-foreground">
-                Barangay 178 Emergency Communication System &bull; Confidential &bull; For Official Barangay &amp; Disaster Risk Reduction Record Use Only
+                North Caloocan Emergency Communication System &bull; Confidential &bull; For Official Barangay &amp; Disaster Risk Reduction Record Use Only
               </p>
             </div>
 

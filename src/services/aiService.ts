@@ -21,7 +21,7 @@ export interface GeneratedAlert {
 }
 
 const ENGLISH_PROMPT = (ctx: IncidentContext) => `
-You are the official emergency communications officer for Barangay 178, Camarin, Caloocan City, Philippines.
+You are the official emergency communications officer for North Caloocan City, Philippines.
 
 Your task is to rewrite the following raw emergency incident description into a clear, concise, and highly actionable Emergency Alert Message for public broadcast. Do NOT summarize this like an essay.
 
@@ -43,7 +43,7 @@ Emergency Alert Message:
 `.trim()
 
 const TAGALOG_PROMPT = (ctx: IncidentContext) => `
-Ikaw ang opisyal na opisina ng komunikasyon sa emerhensiya ng Barangay 178, Camarin, Caloocan City, Pilipinas.
+Ikaw ang opisyal na opisina ng komunikasyon sa emerhensiya ng North Caloocan City, Pilipinas.
 
 Ang iyong layunin ay isulat muli ang raw incident description sa isang malinaw, maikli, at madaling aksyunan na Mensahe ng Alerto sa Emerhensiya para sa pampublikong broadcast. HUWAG itong ibuod na parang isang sanaysay.
 
@@ -65,7 +65,7 @@ Mensahe ng Alerto:
 `.trim()
 
 const TAGLISH_PROMPT = (ctx: IncidentContext) => `
-You are the official emergency communications officer for Barangay 178, Camarin, Caloocan City, Philippines.
+You are the official emergency communications officer for North Caloocan City, Philippines.
 
 Your task is to rewrite the raw incident description into an urgent, clear, and very natural Taglish (conversational English and Tagalog mix) Emergency Alert Message for public broadcast to residents. Do NOT write an essay or long summary.
 

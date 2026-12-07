@@ -10,6 +10,7 @@ import Dashboard from '@/pages/Dashboard'
 import IncomingCommunications from '@/pages/IncomingCommunications'
 import BroadcastAlerts from '@/pages/BroadcastAlerts'
 import CommunicationLogs from '@/pages/CommunicationLogs'
+import AIAnalytics from '@/pages/AIAnalytics'
 import EmergencyHotlines from '@/pages/EmergencyHotlines'
 import Settings from '@/pages/Settings'
 
@@ -67,6 +68,7 @@ function App() {
                 <Route path="/incoming" element={<IncomingCommunications />} />
                 <Route path="/broadcast" element={<BroadcastAlerts />} />
                 <Route path="/logs" element={<CommunicationLogs />} />
+                <Route path="/ai-analytics" element={<AIAnalytics />} />
                 <Route path="/hotlines" element={<EmergencyHotlines />} />
                 <Route path="/settings" element={<Settings />} />
               </Route>

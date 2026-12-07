@@ -97,8 +97,8 @@ export interface BroadcastFormData {
   title: string
   description: string
   location?: string
-  priority: 'NORMAL' | 'WARNING' | 'EMERGENCY'
-  emergency_type: IncidentType | 'OTHER'
+  priority: 'NORMAL' | 'WARNING' | 'EMERGENCY' | 'INFORMATIVE'
+  emergency_type: IncidentType | 'OTHER' | 'INFORMATIVE'
   language: 'English' | 'Tagalog' | 'Taglish'
   channel: 'Mobile Application'
   operator: string
@@ -126,3 +126,13 @@ export interface IncidentChartData {
 }
 
 export type TimeFilter = 'week' | 'month' | 'year'
+
+export interface InformativeTemplate {
+  id: string
+  emoji: string
+  label: string
+  title: string
+  message: string
+  created_at?: string
+  updated_at?: string
+}

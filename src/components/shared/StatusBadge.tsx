@@ -49,6 +49,7 @@ interface AlertPriorityBadgeProps {
 export function AlertPriorityBadge({ priority, className }: AlertPriorityBadgeProps) {
   const map: Record<string, { label: string; cls: string }> = {
     NORMAL: { label: 'Normal', cls: 'badge-low' },
+    INFORMATIVE: { label: 'Informative Alert', cls: 'badge-info' },
     WARNING: { label: 'Notification', cls: 'badge-medium' },
     EMERGENCY: { label: 'Emergency Notification', cls: 'badge-critical' },
   }

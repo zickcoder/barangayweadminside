@@ -11,6 +11,7 @@ const ROUTE_TITLES: Record<string, { title: string; subtitle: string }> = {
   '/incoming': { title: 'Incoming Communications', subtitle: 'Incident queue from integrated subsystems' },
   '/broadcast': { title: 'Broadcast Alerts', subtitle: 'Create and broadcast emergency notifications' },
   '/logs': { title: 'Communication Logs', subtitle: 'Full history of communications and broadcasts' },
+  '/ai-analytics': { title: 'AI Analytics', subtitle: 'AI insights, early warnings, community reminders, and broadcast trends' },
   '/hotlines': { title: 'Emergency Hotlines', subtitle: 'Manage emergency contact numbers for residents' },
   '/settings': { title: 'Settings', subtitle: 'System configuration and preferences' },
 }
@@ -53,7 +54,7 @@ export function Header({ onOpenMobileMenu }: HeaderProps) {
   }
 
   const routeInfo = ROUTE_TITLES[pathname] ?? {
-    title: 'Barangay 178 ECS',
+    title: 'North Caloocan ECS',
     subtitle: 'Emergency Communication System',
   }
 

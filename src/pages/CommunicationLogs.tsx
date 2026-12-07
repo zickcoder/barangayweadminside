@@ -4,6 +4,7 @@ import {
   Search, Radio, Send,
   X, MapPin, Clock, Tag, Building2, User,
   Megaphone, FileText, ChevronLeft, ChevronRight,
+  CheckCircle2, Users, Smartphone,
 } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { Input } from '@/components/ui/input'
@@ -12,7 +13,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card'
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '@/components/ui/dialog'
 import { SkeletonTable } from '@/components/ui/skeleton'
 import { StatusBadge, PriorityBadge, AlertPriorityBadge } from '@/components/shared/StatusBadge'
-import { useBroadcastLogs, useReceivedCommunications } from '@/hooks/useBroadcastLogs'
+import { useBroadcastLogs, useReceivedCommunications, useAlertAcknowledgements, useAllAcknowledgements } from '@/hooks/useBroadcastLogs'
 import { formatDate, incidentTypeLabel, incidentTypeColor } from '@/lib/utils'
 import { detectAndTranslateIncident, isGeminiConfigured } from '@/services/aiService'
 import type { DetectionAndTranslation } from '@/services/aiService'
@@ -89,6 +90,8 @@ export default function CommunicationLogs() {
 
   const { data: broadcastLogs = [], isLoading: logsLoading } = useBroadcastLogs()
   const { data: receivedComms = [], isLoading: receivedLoading } = useReceivedCommunications()
+  const { data: allAcks = [] } = useAllAcknowledgements()
+  const { data: currentAcks = [], isLoading: acksLoading } = useAlertAcknowledgements(viewedBroadcast?.id)
 
   const filterByDate = (dateStr: string, filter: string) => {
     const itemDate = new Date(dateStr)
@@ -139,7 +142,8 @@ export default function CommunicationLogs() {
       const matchNotifType =
         filterNotifType === 'ALL' ||
         (filterNotifType === 'EMERGENCY' && log.priority?.toUpperCase() === 'EMERGENCY') ||
-        (filterNotifType === 'WARNING' && (log.priority?.toUpperCase() === 'WARNING' || log.priority?.toUpperCase() === 'NORMAL'))
+        (filterNotifType === 'WARNING' && (log.priority?.toUpperCase() === 'WARNING' || log.priority?.toUpperCase() === 'NORMAL')) ||
+        (filterNotifType === 'INFORMATIVE' && (log.priority?.toUpperCase() === 'INFORMATIVE' || log.emergency_type?.toUpperCase() === 'INFORMATIVE'))
       return matchSearch && matchType && matchDate && matchNotifType
     })
     .sort((a, b) => new Date(b.broadcast_time).getTime() - new Date(a.broadcast_time).getTime())
@@ -183,7 +187,7 @@ export default function CommunicationLogs() {
           }`}
         >
           <Send className="w-4 h-4 flex-shrink-0" />
-          <span>Broadcast Alerts Log</span>
+          <span>Broadcast History</span>
           <span className="px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-muted-foreground/20">
             {broadcastLogs.length}
           </span>
@@ -205,8 +209,8 @@ export default function CommunicationLogs() {
             </div>
             <Select value={filterType} onChange={e => setFilterType(e.target.value)} className="sm:w-44">
               <option value="ALL">All Types</option>
-              {['FIRE', 'FLOOD', 'CRIME', 'MEDICAL', 'EARTHQUAKE', 'OTHER'].map(t => (
-                <option key={t} value={t}>{incidentTypeLabel(t)}</option>
+              {['FIRE', 'FLOOD', 'CRIME', 'MEDICAL', 'EARTHQUAKE', 'INFORMATIVE', 'OTHER'].map(t => (
+                <option key={t} value={t}>{t === 'INFORMATIVE' ? 'Informative' : incidentTypeLabel(t)}</option>
               ))}
             </Select>
             {activeTab === 'broadcast' && (
@@ -214,6 +218,7 @@ export default function CommunicationLogs() {
                 <option value="ALL">All Notification Types</option>
                 <option value="EMERGENCY">🚨 Emergency Notification</option>
                 <option value="WARNING">🔔 Notification</option>
+                <option value="INFORMATIVE">ℹ️ Informative Alert</option>
               </Select>
             )}
             <Select value={filterDate} onChange={e => setFilterDate(e.target.value)} className="sm:w-40">
@@ -400,28 +405,37 @@ export default function CommunicationLogs() {
               <>
                 {/* Mobile View: Cards Stack (< md) — paginated */}
                 <div className="block md:hidden divide-y divide-border">
-                  {broadcastPageItems.map(log => (
-                    <div
-                      key={log.id}
-                      onClick={() => setViewedBroadcast(log)}
-                      className="p-4 hover:bg-muted/40 transition-colors cursor-pointer space-y-2"
-                    >
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="font-mono text-xs text-primary font-semibold">{log.incident_id ?? '—'}</span>
-                        <AlertPriorityBadge priority={log.priority} />
-                      </div>
+                  {broadcastPageItems.map(log => {
+                    const ackCount = allAcks.filter(a => a.alert_id === log.id).length
+                    return (
+                      <div
+                        key={log.id}
+                        onClick={() => setViewedBroadcast(log)}
+                        className="p-4 hover:bg-muted/40 transition-colors cursor-pointer space-y-2"
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="font-mono text-xs text-primary font-semibold">{log.incident_id ?? '—'}</span>
+                          <div className="flex items-center gap-1.5">
+                            <span className={`inline-flex items-center gap-1 text-[10px] font-semibold px-2 py-0.5 rounded-full ${ackCount > 0 ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30' : 'bg-muted text-muted-foreground'}`}>
+                              <CheckCircle2 className="w-3 h-3" />
+                              {ackCount} Responded
+                            </span>
+                            <AlertPriorityBadge priority={log.priority} />
+                          </div>
+                        </div>
 
-                      <div>
-                        <p className="text-xs font-bold text-foreground truncate">{log.title}</p>
-                        <p className="text-[11px] text-muted-foreground line-clamp-1 mt-0.5">{log.message}</p>
-                      </div>
+                        <div>
+                          <p className="text-xs font-bold text-foreground truncate">{log.title}</p>
+                          <p className="text-[11px] text-muted-foreground line-clamp-1 mt-0.5">{log.message}</p>
+                        </div>
 
-                      <div className="flex items-center justify-between text-[11px] text-muted-foreground pt-1 border-t border-border/50">
-                        <span>👤 {log.operator} · {formatDate(log.broadcast_time)}</span>
-                        <span className="text-xs text-primary font-medium">View Details &rarr;</span>
+                        <div className="flex items-center justify-between text-[11px] text-muted-foreground pt-1 border-t border-border/50">
+                          <span>👤 {log.operator} · {formatDate(log.broadcast_time)}</span>
+                          <span className="text-xs text-primary font-medium">View Details &rarr;</span>
+                        </div>
                       </div>
-                    </div>
-                  ))}
+                    )
+                  })}
                 </div>
 
                 {/* Desktop View: Table (>= md) */}
@@ -429,40 +443,49 @@ export default function CommunicationLogs() {
                   <table className="w-full text-sm">
                     <thead>
                       <tr className="border-b border-border">
-                        {['Incident ID', 'Title', 'Alert Style', 'Operator', 'Broadcast Time', ''].map(h => (
+                        {['Incident ID', 'Title', 'Alert Style', 'Responses', 'Operator', 'Broadcast Time', ''].map(h => (
                           <th key={h} className="text-left text-xs font-semibold text-muted-foreground px-4 py-3">{h}</th>
                         ))}
                       </tr>
                     </thead>
                     <tbody>
-                      {broadcastPageItems.map(log => (
-                        <tr
-                          key={log.id}
-                          onClick={() => setViewedBroadcast(log)}
-                          className="border-b border-border last:border-0 table-row-hover transition-colors cursor-pointer group"
-                        >
-                          <td className="px-4 py-3">
-                            <span className="font-mono text-xs text-primary">{log.incident_id ?? '—'}</span>
-                          </td>
-                          <td className="px-4 py-3">
-                            <span className="text-xs text-foreground font-medium max-w-[220px] truncate block" title={log.title}>
-                              {log.title}
-                            </span>
-                          </td>
-                          <td className="px-4 py-3"><AlertPriorityBadge priority={log.priority} /></td>
-                          <td className="px-4 py-3">
-                            <span className="text-xs text-muted-foreground">{log.operator}</span>
-                          </td>
-                          <td className="px-4 py-3">
-                            <span className="text-xs text-muted-foreground whitespace-nowrap">{formatDate(log.broadcast_time)}</span>
-                          </td>
-                          <td className="px-4 py-3 text-right">
-                            <span className="text-xs text-primary opacity-0 group-hover:opacity-100 transition-opacity font-medium">
-                              View Details &rarr;
-                            </span>
-                          </td>
-                        </tr>
-                      ))}
+                      {broadcastPageItems.map(log => {
+                        const ackCount = allAcks.filter(a => a.alert_id === log.id).length
+                        return (
+                          <tr
+                            key={log.id}
+                            onClick={() => setViewedBroadcast(log)}
+                            className="border-b border-border last:border-0 table-row-hover transition-colors cursor-pointer group"
+                          >
+                            <td className="px-4 py-3">
+                              <span className="font-mono text-xs text-primary">{log.incident_id ?? '—'}</span>
+                            </td>
+                            <td className="px-4 py-3">
+                              <span className="text-xs text-foreground font-medium max-w-[220px] truncate block" title={log.title}>
+                                {log.title}
+                              </span>
+                            </td>
+                            <td className="px-4 py-3"><AlertPriorityBadge priority={log.priority} /></td>
+                            <td className="px-4 py-3">
+                              <span className={`inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded-full ${ackCount > 0 ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-500/30' : 'bg-muted text-muted-foreground'}`}>
+                                <CheckCircle2 className="w-3 h-3" />
+                                {ackCount} Responded
+                              </span>
+                            </td>
+                            <td className="px-4 py-3">
+                              <span className="text-xs text-muted-foreground">{log.operator}</span>
+                            </td>
+                            <td className="px-4 py-3">
+                              <span className="text-xs text-muted-foreground whitespace-nowrap">{formatDate(log.broadcast_time)}</span>
+                            </td>
+                            <td className="px-4 py-3 text-right">
+                              <span className="text-xs text-primary opacity-0 group-hover:opacity-100 transition-opacity font-medium">
+                                View Details &rarr;
+                              </span>
+                            </td>
+                          </tr>
+                        )
+                      })}
                     </tbody>
                   </table>
                 </div>
@@ -641,6 +664,83 @@ export default function CommunicationLogs() {
                 <div className="p-3 bg-muted/50 rounded-lg text-sm text-foreground leading-relaxed border border-border">
                   {viewedBroadcast.message}
                 </div>
+              </div>
+
+              {/* Recipient Reach & Delivery Indicator */}
+              <div className="p-3.5 bg-primary/5 rounded-xl border border-primary/15 space-y-2">
+                <div className="flex items-center justify-between text-xs">
+                  <span className="font-semibold text-foreground flex items-center gap-1.5">
+                    <Smartphone className="w-3.5 h-3.5 text-primary" />
+                    Recipient Reach &amp; Status
+                  </span>
+                  <span className="px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-bold text-[10px] flex items-center gap-1 border border-emerald-500/25">
+                    <CheckCircle2 className="w-3 h-3" /> Broadcast Active
+                  </span>
+                </div>
+                <div className="grid grid-cols-2 gap-2 text-xs pt-1">
+                  <div>
+                    <p className="text-[10px] uppercase font-bold text-muted-foreground">Audience</p>
+                    <p className="font-semibold text-foreground">North Caloocan Residents</p>
+                  </div>
+                  <div>
+                    <p className="text-[10px] uppercase font-bold text-muted-foreground">Delivery Channel</p>
+                    <p className="font-semibold text-foreground">📱 Mobile Application Network</p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Acknowledgment Tracking (Who Responded) */}
+              <div className="space-y-2 pt-1 border-t border-border">
+                <div className="flex items-center justify-between">
+                  <div>
+                    <p className="text-xs font-bold text-foreground flex items-center gap-1.5">
+                      <Users className="w-3.5 h-3.5 text-primary" />
+                      Acknowledgment Tracking (Who Responded)
+                    </p>
+                    <p className="text-[10px] text-muted-foreground mt-0.5">
+                      Tracks residents who clicked "OK" in the mobile app
+                    </p>
+                  </div>
+                  <span className={`text-xs font-semibold px-2.5 py-0.5 rounded-full border ${currentAcks.length > 0 ? 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border-emerald-500/30' : 'bg-muted text-muted-foreground'}`}>
+                    {currentAcks.length} Responded
+                  </span>
+                </div>
+
+                {acksLoading ? (
+                  <div className="p-4 text-center text-xs text-muted-foreground animate-pulse bg-muted/20 rounded-xl border border-border">
+                    Loading responder acknowledgments...
+                  </div>
+                ) : currentAcks.length === 0 ? (
+                  <div className="p-4 rounded-xl bg-muted/20 border border-dashed border-border text-center space-y-1">
+                    <p className="text-xs text-muted-foreground font-medium">Waiting for resident responses...</p>
+                    <p className="text-[10px] text-muted-foreground">
+                      When residents tap "OK" on this alert in the mobile app, their registered name, email, barangay, and time will appear here.
+                    </p>
+                  </div>
+                ) : (
+                  <div className="divide-y divide-border border border-border rounded-xl overflow-hidden max-h-56 overflow-y-auto bg-card">
+                    {currentAcks.map((ack, idx) => (
+                      <div key={ack.id || idx} className="p-3 text-xs flex items-center justify-between gap-2 hover:bg-muted/30 transition-colors">
+                        <div className="min-w-0">
+                          <p className="font-semibold text-foreground truncate">
+                            {ack.resident_name || `Resident (Device ${ack.device_id.slice(0, 8)})`}
+                          </p>
+                          <p className="text-[10px] text-muted-foreground truncate">
+                            {ack.email ? `${ack.email} · ` : ''}{ack.barangay || 'North Caloocan'}{ack.purok_subdivision ? `, ${ack.purok_subdivision}` : ''}
+                          </p>
+                        </div>
+                        <div className="text-right flex-shrink-0">
+                          <span className="inline-flex items-center gap-1 text-[10px] font-bold text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2 py-0.5 rounded-full border border-emerald-500/20">
+                            <CheckCircle2 className="w-3 h-3" /> OK Clicked
+                          </span>
+                          <p className="text-[10px] text-muted-foreground mt-0.5">
+                            {formatDate(ack.acknowledged_at)}
+                          </p>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
             </div>
             <DialogFooter>
