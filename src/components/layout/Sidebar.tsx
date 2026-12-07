@@ -132,7 +132,7 @@ export function Sidebar() {
                 </div>
                 <div>
                   <p className="text-xs font-semibold text-foreground">Administrator</p>
-                  <p className="text-[10px] text-muted-foreground">Barangay 178</p>
+                  <p className="text-[10px] text-muted-foreground">North Caloocan</p>
                 </div>
               </div>
             </div>

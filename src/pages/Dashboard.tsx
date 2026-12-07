@@ -311,8 +311,7 @@ export default function Dashboard() {
             <div>
               <p className="text-white/70 text-xs sm:text-sm font-medium">{greeting},</p>
               <h2 className="text-xl sm:text-2xl font-bold font-display mt-0.5">Administrator</h2>
-              <p className="text-white/60 text-xs sm:text-sm mt-1">Barangay 178 Emergency Communication System</p>
-              <p className="text-white/50 text-[11px] sm:text-xs mt-0.5">Camarin, Caloocan City</p>
+              <p className="text-white/60 text-xs sm:text-sm mt-1">North Caloocan Emergency Communication System</p>
             </div>
             {pendingCount > 0 && (
               <div className="flex items-center">
